@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Orquestração de Workflow com Kafka</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f7f7f7; margin: 0; padding: 0; }
+    .container { max-width: 700px; margin: 40px auto; background: #fff; border-radius: 8px; box-shadow: 0 2px 8px #0001; padding: 32px; }
+    h1 { color: #2c3e50; }
+    .workflow {
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      margin: 40px 0;
+    }
+    .step {
+      background: #eaf6fb;
+      border: 1px solid #b3d8ee;
+      border-radius: 6px;
+      padding: 18px 24px;
+      text-align: center;
+      min-width: 120px;
+      position: relative;
+    }
+    .arrow {
+      font-size: 2em;
+      color: #3498db;
+      margin: 0 12px;
+    }
+    .kafka {
+      background: #fbeee6;
+      border: 1px solid #f5cba7;
+      color: #b9770e;
+      font-weight: bold;
+      border-radius: 6px;
+      padding: 8px 16px;
+      margin: 0 8px;
+    }
+    @media (max-width: 600px) {
+      .workflow { flex-direction: column; }
+      .arrow { display: none; }
+      .kafka { margin: 12px 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Exemplo de Orquestração de Workflow com Kafka</h1>
+    <p>
+      Imagine um processo de <strong>cadastro de cliente</strong> em uma empresa. Cada etapa é realizada por um serviço diferente, e a comunicação entre eles é feita de forma assíncrona usando o <strong>Kafka</strong>:
+    </p>
+    <div class="workflow">
+      <div class="step">1. Cadastro Inicial</div>
+      <span class="arrow">&#8594;</span>
+      <div class="kafka">Evento Kafka: cliente_cadastrado</div>
+      <span class="arrow">&#8594;</span>
+      <div class="step">2. Validação de Documentos</div>
+      <span class="arrow">&#8594;</span>
+      <div class="kafka">Evento Kafka: documentos_validados</div>
+      <span class="arrow">&#8594;</span>
+      <div class="step">3. Análise de Crédito</div>
+      <span class="arrow">&#8594;</span>
+      <div class="kafka">Evento Kafka: credito_aprovado</div>
+      <span class="arrow">&#8594;</span>
+      <div class="step">4. Envio de E-mail</div>
+      <span class="arrow">&#8594;</span>
+      <div class="kafka">Evento Kafka: email_enviado</div>
+      <span class="arrow">&#8594;</span>
+      <div class="step">5. Criação de Conta</div>
+    </div>
+    <p>
+      Cada serviço consome um evento do Kafka, executa sua tarefa e publica um novo evento para o próximo serviço. Assim, o workflow é orquestrado de forma escalável, resiliente e desacoplada.
+    </p>
+  </div>
+</body>
+</html>
